@@ -161,6 +161,16 @@ cv.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clie
 cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){e.stopImmediatePropagation();let [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)zoomAt(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;drag=null}},true);
 for(let ev of ['pointerup','pointercancel'])cv.addEventListener(ev,e=>{pointers.delete(e.pointerId);if(pinch){drag=null;pinch=0}},true);
 
+
+const farmImages={};
+function farmImage(name){if(!farmImages[name]){const im=new Image();im.onload=()=>{dirty=true};im.src='assets/kenney-farm/Isometric/'+name+'.png';farmImages[name]=im}return farmImages[name]}
+function farmSprite(name,x,y,w){const im=farmImage(name);if(!im.complete||!im.naturalWidth)return false;const h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x-w/2,y-h+16,w,h);return true}
+for(const n of ['cornDouble_E','cornYoungDouble_E','dirtFarmland_E','fenceLow_E','fenceLow_N','hayBalesStacked_E','sacksCrate_E'])farmImage(n);
+const originalCropArt=cropArt;cropArt=function(x,y,p){if(p.crop==='corn'&&farmSprite(Date.now()>=p.end?'cornDouble_E':'cornYoungDouble_E',x,y,64))return;originalCropArt(x,y,p)};
+const originalGroundTile=groundTile;groundTile=function(a,b,x,y,r,z,p,track){originalGroundTile(a,b,x,y,r,z,p,track);if(p&&!track)farmSprite('dirtFarmland_E',a,b,64)};
+const originalFence=fence;fence=function(x,y,dx,dy){if(!farmSprite(dx*dy>0?'fenceLow_E':'fenceLow_N',x+dx/2,y+dy/2,64))originalFence(x,y,dx,dy)};
+const originalFacilitySprites=facilityArt;facilityArt=function(x,y,b){originalFacilitySprites(x,y,b);farmSprite(b.type==='barn'?'hayBalesStacked_E':'sacksCrate_E',x-35,y+10,30)};
+
 hud();centerHome();requestAnimationFrame(frame);$('account').onclick=()=>show('Аккаунт','<p>Подключение Firebase…</p>');
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
