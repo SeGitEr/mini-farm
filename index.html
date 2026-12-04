@@ -200,6 +200,14 @@ P([[-16,-17],[0,-9],[0,18],[-16,10]],'#503a2b');P([[-55,1],[0,28],[43,7],[43,13]
 if(rail){P([[-32,-83],[32,-83],[32,-67],[-32,-67]],'#f0d5a0');c.fillStyle='#513b27';c.font='bold 11px Georgia';c.textAlign='center';c.fillText('HERITAGE',a,b-71);c.beginPath();c.arc(a,b-103,11,0,7);c.fillStyle='#f2dfb4';c.fill();L(0,-103,0,-110,'#4e3c2c',2);L(0,-103,5,-100,'#4e3c2c',2)}else if(!stage){P([[-48,-87],[-35,-80],[-40,-68],[-53,-75]],'#514735');L(-49,-83,-39,-78,'#a48b64',2)}
 },x,y)};
 const oldGroundDecor=groundTile;groundTile=function(a,b,x,y,r,z,p,track){oldGroundDecor(a,b,x,y,r,z,p,track);if(!p&&!track&&!terrain(x,y)&&r>.97){ellipse(a-9,b,3,2,'#e6d28c');ellipse(a+4,b+3,2,2,'#f3e4a8')}};
+
+/* Landscape pass: deterministic mixed woodland, shoreline and safe tile interactions. */
+const mixedPine=tree;
+tree=function(x,y){let q=rand(Math.round(x/W*2)+71,Math.round(y/H*2)+19);if(q<.57)return mixedPine(x,y);let v=Math.floor(q*5),w=100,h=126;detailedSprite('broadleaf-'+v,w,h,(c,a,b)=>{let e=(u,z,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(a+u,b+z,rx,ry,0,0,Math.PI*2);c.fill()};e(10,4,35,10,'#344a3044');c.fillStyle='#77543b';c.fillRect(a-4,b-59,8,60);for(let i=0;i<9;i++){let u=Math.sin(i*2.4)*23,z=-48-Math.cos(i*2.4)*17-i*3,r=17+(i%3)*3;let g=c.createRadialGradient(a+u-7,b+z-9,2,a+u,b+z,r);g.addColorStop(0,v===4?'#c3c46a':'#a2c36b');g.addColorStop(.55,'#729b4c');g.addColorStop(1,'#3e713c');e(u,z,r,r*.83,g)}},x,y)};
+const shorelineGround=groundTile;
+groundTile=function(a,b,x,y,r,z,p,track){shorelineGround(a,b,x,y,r,z,p,track);if(terrain(x,y)==='water'){if(x===62||x===67){let d=x===62?-1:1;line(a+d*16,b-d*8,a+d*32,b,'#9ac5ad',3)}if(quality!=='low'&&r>.62){let shift=Math.sin(Date.now()/1300+x*.7+y)*5;line(a-12+shift,b,a+7+shift,b-2,'#b5e0db66',1.5)}}};
+const safeTileClick=clickTile;
+clickTile=function(x,y){if(x>=0&&y>=0&&x<N&&y<N&&!s.plots[key(x,y)]&&!buildings()[key(x,y)]&&(terrain(x,y)||y===21||y===22)){if(!locked)hint('Здесь нельзя строить или разбивать грядки');return}return safeTileClick(x,y)};
 hud();centerHome();requestAnimationFrame(frame);$('account').onclick=()=>show('Аккаунт','<p>Подключение Firebase…</p>');
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
