@@ -1,4 +1,11 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0-dev.6</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488} </style><canvas id="world"></canvas><header><span class="hud">★ Wild Heritage · Моя ферма</span><span class="hud" id="stats"></span><button id="account">Аккаунт</button><button onclick="profile()">Имя</button><button onclick="graphics()">Графика</button><button id="music" onclick="toggleMusic()">Звук: выкл</button></header><div id="hint">Зажми мышь или проведи пальцем для перемещения. Нажми на объект для действия.</div><nav><button onclick="mode='plot';hint('Выбери свободную землю')">Грядка</button><button onclick="mode='use';hint('Выбери объект')">Работа</button><button onclick="buildMenu()">Стройка</button><button onclick="inventory()">Амбар</button><button onclick="shop()">Лавка</button><button onclick="market()">Рынок</button><button onclick="story()">История</button><button onclick="quests()">Задания</button><button onclick="orders()">Заказы</button><button onclick="home()">Дом</button><button onclick="station()">ЖД</button><button onclick="centerHome()">К дому</button><button onclick="helpGame()">?</button><button onclick="zoomBy(1.2)">+</button><button onclick="zoomBy(1/1.2)">−</button></nav><dialog id="dlg"></dialog><script>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0-dev.7</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488}
+#mapPanel{position:fixed;z-index:2;right:12px;bottom:calc(var(--nav-height,100px) + 24px);width:190px;max-width:calc(100vw - 24px);padding:10px;background:#423322f2;color:#fff0ce;border:2px solid #c6a16b;border-radius:12px;box-shadow:0 5px 18px #2e211b88}
+#mapPanel[hidden]{display:none} .mapHeading,.mapActions,.mapLegend{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#mapPanel button{padding:5px 9px;font-size:12px}#miniMap{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid #d2ad76;border-radius:5px;margin:7px 0;cursor:crosshair;touch-action:manipulation}
+.mapLegend{font-size:10px;flex-wrap:wrap;color:#ebd4a3}.mapActions{margin-top:7px}.mapActions button{flex:1}nav button[aria-pressed=true]{border-color:#f8db8a;background:linear-gradient(#72984f,#3d5e30)}
+@media(max-height:480px){#mapPanel{width:144px;padding:6px}.mapLegend{display:none}}
+@media(max-width:600px){#mapPanel{width:155px;right:8px}.mapHeading{font-size:12px}}
+</style><canvas id="world"></canvas><header><span class="hud">★ Wild Heritage · Моя ферма</span><span class="hud" id="stats"></span><button id="account">Аккаунт</button><button onclick="profile()">Имя</button><button onclick="graphics()">Графика</button><button id="mapToggle" aria-controls="mapPanel" aria-expanded="false">Карта</button><button id="music" onclick="toggleMusic()">Звук: выкл</button></header><div id="hint">Зажми мышь или проведи пальцем для перемещения. Нажми на объект для действия.</div><nav><button id="plotMode" aria-pressed="false" onclick="selectedBuild=null;mode='plot';hint('Выбери свободную землю')">Грядка</button><button id="workMode" aria-pressed="true" onclick="cancelPlacement()">Работа</button><button onclick="buildMenu()">Стройка</button><button onclick="inventory()">Амбар</button><button onclick="shop()">Лавка</button><button onclick="market()">Рынок</button><button onclick="story()">История</button><button onclick="quests()">Задания</button><button onclick="orders()">Заказы</button><button onclick="home()">Дом</button><button onclick="station()">ЖД</button><button onclick="centerHome()">К дому</button><button onclick="helpGame()">?</button><button onclick="zoomBy(1.2)">+</button><button onclick="zoomBy(1/1.2)">−</button></nav><aside id="mapPanel" hidden aria-label="Карта усадьбы"><div class="mapHeading"><strong>Карта владений</strong><button id="mapClose" aria-label="Закрыть карту">×</button></div><canvas id="miniMap" width="240" height="240" aria-label="Обзор мира. Нажмите, чтобы переместить камеру"></canvas><div class="mapLegend"><span>● Усадьба</span><span>■ Земли</span><span>▱ Обзор</span></div><div class="mapActions"><button onclick="centerHome()">Дом</button><button onclick="focusTile(35,18)">ЖД</button></div></aside><dialog id="dlg"></dialog><script>
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),N=80,W=64,H=32;let mode='use',scale=1,cx=0,cy=0,ww=0,hh=0,locked=false,uid=null;
 const crops={wheat:['Пшеница',5,12,20,1],corn:['Кукуруза',12,30,45,3],carrot:['Морковь',20,48,60,5],pumpkin:['Тыква',40,95,100,8]};
 const fresh=()=>({coins:150,xp:0,wood:0,stone:0,seeds:{wheat:8},stock:{},plots:{},cleared:{},house:0,rail:0,zones:{},harvest:0,claimed:{},nick:'Фермер'});
@@ -49,7 +56,7 @@ function produce(k){let b=buildings()[k],f=facilities[b.type];if(locked||b.end||
 function collectProduct(k){let b=buildings()[k],f=facilities[b.type];if(locked||!b.end||Date.now()<b.end)return;b.end=0;s.stock[f.out]=(s.stock[f.out]||0)+2;s.xp+=12;save();sound(660);facility(k)}
 const marketOld=market;market=function(){marketOld();$('dlg').querySelector('form').insertAdjacentHTML('beforebegin',Object.entries(goods).map(([k,g])=>'<p>'+g[0]+' · '+amount(k)+' <button onclick="sellGood(\''+k+'\')" '+(!amount(k)?'disabled':'')+'>Продать за '+g[1]+'</button></p>').join(''))}
 function sellGood(k){if(locked||!amount(k))return;take(k,1);s.coins+=goods[k][1];save();market()}
-const clickOld=clickTile;clickTile=function(x,y){if(locked||terrain(x,y))return;let k=key(x,y);if(buildings()[k])return facility(k);if(mode==='build')return placeBuild(x,y);clickOld(x,y)}
+const clickOld=clickTile;clickTile=function(x,y){if(locked||(terrain(x,y)&&!s.plots[key(x,y)]&&!buildings()[key(x,y)]))return;let k=key(x,y);if(buildings()[k])return facility(k);if(mode==='build')return placeBuild(x,y);clickOld(x,y)}
 const objOld=obj;obj=function(x,y){return buildings()[key(x,y)]?'facility':objOld(x,y)}
 function facilityArt(x,y,b){let f=facilities[b.type],colors={coop:'#b94f38',mill:'#d2b37a',saw:'#a77a42',barn:'#a84436',brick:'#b66a4b',bakery:'#d5a66b'};ellipse(x+10,y+4,32,12,'#344a2c55');poly([[x-28,y-32],[x,y-47],[x+30,y-32],[x+30,y+4],[x,y+19],[x-28,y+4]],colors[b.type]);poly([[x,y-15],[x+30,y-32],[x+30,y+4],[x,y+19]],'#69462e88');poly([[x-35,y-31],[x-9,y-66],[x+36,y-42],[x+9,y-9]],'#5b4936');poly([[x-9,y-66],[x+36,y-42],[x+9,y-9]],'#92714c');ctx.fillStyle='#463527';ctx.fillRect(x-15,y-10,12,19);if(b.type==='mill'){let t=Date.now()/1800;for(let i=0;i<4;i++){let a=t+i*Math.PI/2;line(x,y-39,x+Math.cos(a)*30,y-39+Math.sin(a)*30,'#e3cda1',7)}}if(b.type==='coop'||b.type==='barn'){for(let i=0;i<3;i++){let a=x+22+i*8+Math.sin(Date.now()/900+i)*5;ellipse(a,y+12+i*3,7,4,'#fff0cf');ellipse(a+5,y+9+i*3,3,3,'#fff0cf')}}if(b.end&&Date.now()>=b.end){ellipse(x,y-77,12,12,'#f8d269');ctx.fillStyle='#563c20';ctx.font='bold 16px sans-serif';ctx.fillText('!',x-3,y-71)}}
 let audio=null,music=false,tune=null,note=0;function sound(freq=440,d=.13){if(!music)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
@@ -280,6 +287,67 @@ e.preventDefault();boundCamera();dirty=true;
 });
 const keyboardHelp=helpGame;
 helpGame=function(){keyboardHelp();$('dlg').querySelector('form').insertAdjacentHTML('beforebegin','<p>Клавиатура: стрелки — перемещение, Shift — быстрее, +/− — масштаб, Home — усадьба, Esc — отмена строительства.</p>')};
+
+/* World overview: cached terrain, live ownership and camera footprint. */
+const mapCanvas=$('miniMap'),mapCtx=mapCanvas.getContext('2d'),mapSize=mapCanvas.width,mapUnit=mapSize/N;
+const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=mapSize;
+const mapBg=mapBase.getContext('2d');
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const ground=terrain(x,y),r=rand(x,y);
+  mapBg.fillStyle=ground==='water'?'#4e9aac':ground==='road'?'#d7bd8e':trackTileForFence(x,y)?'#8a7662':r<.28?'#537e49':'#73994f';
+  mapBg.fillRect(x*mapUnit,y*mapUnit,mapUnit,mapUnit);
+}
+const mapPanel=$('mapPanel'),mapToggle=$('mapToggle');
+let mapDirty=true,mapCamera='',mapState=null;
+function toggleMap(open){
+  mapPanel.hidden=!open;mapToggle.setAttribute('aria-expanded',String(open));mapDirty=true;
+}
+mapToggle.onclick=()=>toggleMap(mapPanel.hidden);
+$('mapClose').onclick=()=>toggleMap(false);
+function focusTile(x,y){
+  const [a,b]=iso(x,y);cx=-a*scale;cy=-b*scale;boundCamera();dirty=true;mapDirty=true;
+}
+mapCanvas.addEventListener('click',e=>{
+  const rect=mapCanvas.getBoundingClientRect();
+  const x=Math.max(0,Math.min(N-1,Math.floor((e.clientX-rect.left)/rect.width*N)));
+  const y=Math.max(0,Math.min(N-1,Math.floor((e.clientY-rect.top)/rect.height*N)));
+  focusTile(x,y);
+});
+function drawMap(){
+  mapCtx.drawImage(mapBase,0,0);
+  for(const z of zones){
+    const open=openZone(z);mapCtx.fillStyle=open?'#c4dc7666':'#322d2644';
+    mapCtx.fillRect(z.x*mapUnit,z.y*mapUnit,z.w*mapUnit,z.h*mapUnit);
+    mapCtx.strokeStyle=open?'#f6da93':'#c5aa74';mapCtx.lineWidth=open?1.6:.7;
+    mapCtx.strokeRect(z.x*mapUnit+.5,z.y*mapUnit+.5,z.w*mapUnit-1,z.h*mapUnit-1);
+  }
+  for(const [x,y,col] of [[30,30,'#ffe69c'],[35,18,'#e99b66']]){
+    mapCtx.beginPath();mapCtx.arc((x+.5)*mapUnit,(y+.5)*mapUnit,4,0,Math.PI*2);mapCtx.fillStyle=col;mapCtx.fill();mapCtx.strokeStyle='#44301d';mapCtx.lineWidth=1;mapCtx.stroke();
+  }
+  mapCtx.beginPath();
+  for(const [i,[sx,sy]] of [[0,0],[ww,0],[ww,hh],[0,hh]].entries()){
+    const a=(sx-ww/2-cx)/scale,b=(sy-hh/2-cy)/scale;
+    const u=(a/W+b/H+.5)*mapUnit,v=(b/H-a/W+.5)*mapUnit;
+    if(i)mapCtx.lineTo(u,v);else mapCtx.moveTo(u,v);
+  }
+  mapCtx.closePath();mapCtx.fillStyle='#fff8d319';mapCtx.fill();mapCtx.strokeStyle='#fff3cb';mapCtx.lineWidth=1.7;mapCtx.stroke();
+}
+const saveMap=save;save=function(){mapDirty=true;saveMap()};
+const baseFrame=frame;let lastMode=null;
+frame=function(t){
+  baseFrame(t);
+  if(document.hidden)return;
+  if(lastMode!==mode){lastMode=mode;$('plotMode').setAttribute('aria-pressed',String(mode==='plot'));$('workMode').setAttribute('aria-pressed',String(mode==='use'))}
+  if(!mapPanel.hidden){
+    const camera=[cx,cy,scale,ww,hh].join(',');
+    if(mapDirty||mapCamera!==camera||mapState!==s){drawMap();mapCamera=camera;mapState=s;mapDirty=false}
+  }
+};
+const resizeHud=()=>document.documentElement.style.setProperty('--nav-height',document.querySelector('nav').offsetHeight+'px');
+if(typeof ResizeObserver==='function')new ResizeObserver(resizeHud).observe(document.querySelector('nav'));
+resizeHud();
+const wellDetail=wellArt;wellArt=function(x,y){wellDetail(x,y);farmSprite('sack_E',x+23,y+11,18)};
+
 hud();centerHome();requestAnimationFrame(frame);$('account').onclick=()=>show('Аккаунт','<p>Подключение Firebase…</p>');
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
