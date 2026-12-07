@@ -1,0 +1,6 @@
+Wild Heritage desktop courtyard atlas
+Orthographic renders of the Quaternius Farm Buildings, Farm Animals and
+Nature Pack OBJ meshes in this repository. Nature foliage and bark use the
+corresponding uploaded textures. All three source packs are CC0 1.0.
+See ../farm-buildings/License.txt, ../farm-animals/License.txt,
+and ../nature-pack/License.txt.

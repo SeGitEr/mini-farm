@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0 · ПК</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0.1 · ПК</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488}
 #mapPanel{position:fixed;z-index:2;right:12px;bottom:calc(var(--nav-height,100px) + 24px);width:190px;max-width:calc(100vw - 24px);padding:10px;background:#423322f2;color:#fff0ce;border:2px solid #c6a16b;border-radius:12px;box-shadow:0 5px 18px #2e211b88}
 #miniMap:focus-visible{outline:3px solid #fff0a6;outline-offset:2px} #mapPanel[hidden]{display:none} .mapHeading,.mapActions,.mapLegend{display:flex;align-items:center;justify-content:space-between;gap:5px}
 #mapPanel button{padding:5px 9px;font-size:12px}#miniMap{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid #d2ad76;border-radius:5px;margin:7px 0;cursor:crosshair;touch-action:manipulation}
@@ -8,7 +8,18 @@
 
 /* Responsive command bar and readable dialogs. */
 button:focus-visible{outline:3px solid #fff0a6;outline-offset:2px}dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}dialog p{padding:8px 0;margin:0;border-bottom:1px solid #a67b4838}dialog form{position:sticky;bottom:-1px;background:#f2d9a7;padding-top:8px}dialog input{border:1px solid #a67b48;border-radius:6px;font:inherit}nav{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}#hint{overflow-wrap:anywhere} @media(max-width:600px){header{gap:4px;left:8px;right:8px}header .hud:first-child{font-size:11px}header #stats{flex-basis:100%}nav{width:96vw;justify-content:center}#hint{top:142px;max-width:calc(100vw - 24px)}dialog button{min-height:36px}} @media(max-height:480px){#hint{display:none}nav{max-height:30dvh}}
-</style><canvas id="world"></canvas><header><span class="hud">★ Wild Heritage 2.0 · Моя ферма</span><span class="hud" id="stats"></span><button id="account">Аккаунт</button><button onclick="profile()">Имя</button><button onclick="graphics()">Графика</button><button id="mapToggle" aria-controls="mapPanel" aria-expanded="false">Карта</button><button id="music" onclick="toggleMusic()">Звук: выкл</button></header><div id="hint">Перетащи карту левой кнопкой мыши. Колесо меняет масштаб, щелчок выбирает объект.</div><nav><button id="plotMode" aria-pressed="false" onclick="selectedBuild=null;mode='plot';hint('Выбери свободную землю')">Грядка</button><button id="workMode" aria-pressed="true" onclick="cancelPlacement()">Работа</button><button onclick="buildMenu()">Стройка</button><button onclick="inventory()">Амбар</button><button onclick="harvestReady()">Урожай</button><button onclick="shop()">Лавка</button><button onclick="market()">Рынок</button><button onclick="story()">История</button><button onclick="quests()">Задания</button><button onclick="orders()">Заказы</button><button onclick="home()">Дом</button><button onclick="station()">ЖД</button><button onclick="centerHome()">К дому</button><button onclick="helpGame()">?</button><button onclick="zoomBy(1.2)">+</button><button onclick="zoomBy(1/1.2)">−</button></nav><aside id="mapPanel" hidden aria-label="Карта усадьбы"><div class="mapHeading"><strong>Карта владений</strong><button id="mapClose" aria-label="Закрыть карту">×</button></div><canvas id="miniMap" width="240" height="240" tabindex="0" aria-label="Обзор мира. Нажмите, чтобы переместить камеру. Стрелки перемещают обзор."></canvas><div class="mapLegend"><span>● Усадьба</span><span>■ Земли</span><span>▱ Обзор</span><span>■ Грядки</span><span>■ Постройки</span><span>● Готово (жёлтый)</span></div><div class="mapActions"><button onclick="centerHome()">Дом</button><button onclick="focusTile(35,18)">ЖД</button></div></aside><dialog id="dlg"></dialog><script>
+/* Desktop controls: distinguish the estate identity and field actions. */
+@media(min-width:900px){
+ header{gap:5px}
+ header .hud:first-child{background:#324638;color:#fff4d8;border-color:#8b9b79;font:600 16px Georgia,serif}
+ header .hud, header button{box-shadow:0 2px 6px #26372438}
+ nav{background:#304237ed;border:1px solid #acb795;border-radius:12px;padding:6px;gap:3px}
+ nav button{border:1px solid #718069;background:#425547;box-shadow:none;padding:7px 9px;border-radius:6px}
+ nav button[aria-pressed=true]{background:#e8c987;color:#3e3826;border-color:#eddaa7}
+ nav button:hover{background:#5b7058}
+ #hint{background:#2c4035e8;border-left:3px solid #e6c981}
+}
+</style><canvas id="world"></canvas><header><span class="hud">★ Wild Heritage 2.0.1 · Моя ферма</span><span class="hud" id="stats"></span><button id="account">Аккаунт</button><button onclick="profile()">Имя</button><button onclick="graphics()">Графика</button><button id="mapToggle" aria-controls="mapPanel" aria-expanded="false">Карта</button><button id="music" onclick="toggleMusic()">Звук: выкл</button></header><div id="hint">Перетащи карту левой кнопкой мыши. Колесо меняет масштаб, щелчок выбирает объект.</div><nav><button id="plotMode" aria-pressed="false" onclick="selectedBuild=null;mode='plot';hint('Выбери свободную землю')">Грядка</button><button id="workMode" aria-pressed="true" onclick="cancelPlacement()">Работа</button><button onclick="buildMenu()">Стройка</button><button onclick="inventory()">Амбар</button><button onclick="sowCourtyard()" title="Засеять свободные грядки пшеницей из сумки">Посев</button><button onclick="harvestReady()">Урожай</button><button onclick="shop()">Лавка</button><button onclick="market()">Рынок</button><button onclick="story()">История</button><button onclick="quests()">Задания</button><button onclick="orders()">Заказы</button><button onclick="home()">Дом</button><button onclick="station()">ЖД</button><button onclick="centerHome()">К дому</button><button onclick="helpGame()">?</button><button onclick="zoomBy(1.2)">+</button><button onclick="zoomBy(1/1.2)">−</button></nav><aside id="mapPanel" hidden aria-label="Карта усадьбы"><div class="mapHeading"><strong>Карта владений</strong><button id="mapClose" aria-label="Закрыть карту">×</button></div><canvas id="miniMap" width="240" height="240" tabindex="0" aria-label="Обзор мира. Нажмите, чтобы переместить камеру. Стрелки перемещают обзор."></canvas><div class="mapLegend"><span>● Усадьба</span><span>■ Земли</span><span>▱ Обзор</span><span>■ Грядки</span><span>■ Постройки</span><span>● Готово (жёлтый)</span></div><div class="mapActions"><button onclick="centerHome()">Дом</button><button onclick="focusTile(35,18)">ЖД</button></div></aside><dialog id="dlg"></dialog><script>
 const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),N=80,W=64,H=32;let mode='use',scale=1,cx=0,cy=0,ww=0,hh=0,locked=false,uid=null;
 const crops={wheat:['Пшеница',5,12,20,1],corn:['Кукуруза',12,30,45,3],carrot:['Морковь',20,48,60,5],pumpkin:['Тыква',40,95,100,8]};
 const fresh=()=>({coins:150,xp:0,wood:0,stone:0,seeds:{wheat:8},stock:{},plots:{},cleared:{},house:0,rail:0,zones:{},harvest:0,claimed:{},nick:'Фермер'});
@@ -43,7 +54,7 @@ function line(x,y,a,b,c,w){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.s
 function tree(x,y,r){ellipse(x+9,y+5,24,9,'#344e3855');ctx.fillStyle='#745032';ctx.fillRect(x-4,y-38,8,42);for(let i=0;i<4;i++){let h=24+i*15,w=30-i*5;poly([[x-w,y-h],[x,y-h-43],[x+w,y-h],[x,y-h+12]],['#285d39','#377b45','#478b4d','#68a65a'][i]);poly([[x,y-h-43],[x+w,y-h],[x,y-h+12]],'#254e3544')}}
 function houseArt(x,y,rail=false){let stage=rail?s.rail:s.house;ellipse(x+15,y+5,70,24,'#30462766');poly([[x-55,y-42],[x,y-70],[x+60,y-42],[x+60,y+8],[x,y+36],[x-55,y+8]],stage?'#c58c50':'#97866a');poly([[x,y-14],[x+60,y-42],[x+60,y+8],[x,y+36]],'#805a3e');for(let i=0;i<5;i++)line(x-55,y-35+i*9,x,y-8+i*9,'#76583d',1);poly([[x-66,y-40],[x-12,y-105],[x+70,y-64],[x+12,y-8]],stage?'#82943d':'#6d6251');poly([[x-12,y-105],[x+70,y-64],[x+12,y-8]],stage?'#52652d':'#4e493f');for(let i=0;i<5;i++)line(x-55+i*11,y-45-i*12,x+8+i*11,y-14-i*10,'#ffffff19',3);poly([[x-37,y-12],[x-18,y-3],[x-18,y+23],[x-37,y+14]],'#493727');poly([[x+18,y-10],[x+36,y-19],[x+36,y-2],[x+18,y+7]],stage?'#9ed1d4':'#352e27');if(stage>=2){poly([[x-12,y-105],[x+2,y-112],[x+15,y-105],[x+15,y-76],[x-12,y-88]],'#9d6540');}if(stage>=3){for(let i=0;i<5;i++)ellipse(x-45+i*20,y+20,7,4,i%2?'#f3b95e':'#e68c83')}if(!stage){line(x-20,y-95,x+5,y-64,'#342e28',7);line(x+5,y-64,x-5,y-48,'#342e28',6);for(let i=0;i<5;i++)ellipse(x-45+i*19,y+12,12,7,'#4d813a')}if(rail){ctx.fillStyle='#e3c291';ctx.fillRect(x-26,y-50,52,13);ctx.fillStyle='#493727';ctx.font='10px sans-serif';ctx.fillText('СТАНЦИЯ',x-24,y-40)}}
 function fence(x,y,dx,dy){line(x,y-16,x+dx,y+dy-16,'#6e4a2b',5);line(x,y-6,x+dx,y+dy-6,'#b1844c',4);line(x,y+2,x,y-25,'#795132',6)}
-function draw(){ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);ctx.fillStyle='#83ae50';ctx.fillRect(0,0,ww+320,hh+320);ctx.translate(ww/2+cx+160,hh/2+cy+160);ctx.scale(scale,scale);let visible=[],bounds=viewBounds();for(let sum=bounds.s0;sum<=bounds.s1;sum++){let lo=Math.max(0,sum-N+1,Math.ceil((sum+bounds.d0)/2)),hi=Math.min(N-1,sum,Math.floor((sum+bounds.d1)/2));for(let x=lo;x<=hi;x++){let y=sum-x,a=(x-y)*W/2,b=sum*H/2;if(a*scale+ww/2+cx< -260||a*scale+ww/2+cx>ww+260||b*scale+hh/2+cy< -260||b*scale+hh/2+cy>hh+320)continue;let r=tileNoiseGrid[y*N+x],z=zone(x,y),p=s.plots[key(x,y)],track=y===21||y===22;groundTile(a,b,x,y,r,z,p,track);visible.push({x,y,a,b,z,p,o:obj(x,y)})}}for(let v of visible){let {x,y,a,b,z,p,o}=v;if(z&&openZone(z)&&!terrain(x,y)&&!trackTileForFence(x,y)){if(x===z.x&&y!==z.y+Math.floor(z.h/2))fence(a-32,b,32,-16);if(y===z.y&&x!==z.x+Math.floor(z.w/2))fence(a,b-16,32,16);if(x===z.x+z.w-1&&y!==z.y+Math.floor(z.h/2))fence(a+32,b,-32,16);if(y===z.y+z.h-1&&x!==z.x+Math.floor(z.w/2))fence(a-32,b,32,16)}if(o==='tree')tree(a,b,0);if(o==='rock'){ellipse(a,b,20,8,'#52683b');poly([[a-19,b],[a-12,b-17],[a+6,b-23],[a+21,b-8],[a+14,b+5]],'#92978b');poly([[a-12,b-17],[a+6,b-23],[a+21,b-8],[a,b-6]],'#c0c3b1')}if(o==='weed')for(let i=-2;i<=2;i++){line(a+i*4,b+3,a+i*8,b-14,'#497b36',3);ellipse(a+i*8,b-12,5,3,'#6c9b43')}if(o==='house'||o==='rail')houseArt(a,b,o==='rail');if(o==='well')wellArt(a,b);if(o==='facility')facilityArt(a,b,buildings()[key(x,y)]);if(p?.crop)cropArt(a,b,p)}bridgeArt();farmSign();if(quality!=='low')sceneryActors();trainArt()}
+function draw(){ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);ctx.fillStyle='#83ae50';ctx.fillRect(0,0,ww+320,hh+320);ctx.translate(ww/2+cx+160,hh/2+cy+160);ctx.scale(scale,scale);let visible=[],bounds=viewBounds();for(let sum=bounds.s0;sum<=bounds.s1;sum++){let lo=Math.max(0,sum-N+1,Math.ceil((sum+bounds.d0)/2)),hi=Math.min(N-1,sum,Math.floor((sum+bounds.d1)/2));for(let x=lo;x<=hi;x++){let y=sum-x,a=(x-y)*W/2,b=sum*H/2;if(a*scale+ww/2+cx< -260||a*scale+ww/2+cx>ww+260||b*scale+hh/2+cy< -260||b*scale+hh/2+cy>hh+320)continue;let r=tileNoiseGrid[y*N+x],z=zone(x,y),p=s.plots[key(x,y)],track=y===21||y===22;groundTile(a,b,x,y,r,z,p,track);if(!p&&!buildings()[key(x,y)])courtyardTile(a,b,x,y);if(quality!=='low')meadowDetail(a,b,x,y,r);visible.push({x,y,a,b,z,p,o:obj(x,y)})}}for(let v of visible){let {x,y,a,b,z,p,o}=v;if(z&&openZone(z)&&!terrain(x,y)&&!trackTileForFence(x,y)){if(x===z.x&&y!==z.y+Math.floor(z.h/2))fence(a-32,b,32,-16);if(y===z.y&&x!==z.x+Math.floor(z.w/2))fence(a,b-16,32,16);if(x===z.x+z.w-1&&y!==z.y+Math.floor(z.h/2))fence(a+32,b,-32,16);if(y===z.y+z.h-1&&x!==z.x+Math.floor(z.w/2))fence(a-32,b,32,16)}paddockRail(x,y,a,b);const site=yardSite(x,y);if(site && yardAtlas.naturalWidth){yardDetail(site,a,b,x,y);continue}if(o==='tree')tree(a,b,0);if(o==='rock'){ellipse(a,b,20,8,'#52683b');poly([[a-19,b],[a-12,b-17],[a+6,b-23],[a+21,b-8],[a+14,b+5]],'#92978b');poly([[a-12,b-17],[a+6,b-23],[a+21,b-8],[a,b-6]],'#c0c3b1')}if(o==='weed')for(let i=-2;i<=2;i++){line(a+i*4,b+3,a+i*8,b-14,'#497b36',3);ellipse(a+i*8,b-12,5,3,'#6c9b43')}if(o==='house'||o==='rail')houseArt(a,b,o==='rail');if(o==='well')wellArt(a,b);if(o==='facility')facilityArt(a,b,buildings()[key(x,y)]);if(p?.crop)cropArt(a,b,p)}bridgeArt();farmSign();if(quality!=='low')sceneryActors();trainArt()}
 let quality='medium',pixelRatio=1,dirty=true;try{quality=localStorage.getItem('whQuality')||'medium'}catch{}if(!['low','medium','high'].includes(quality))quality='medium';function resize(){ww=innerWidth;hh=innerHeight;pixelRatio=Math.min(devicePixelRatio||1,quality==='high'?1.5:quality==='low'?.85:1);cv.width=Math.round((ww+320)*pixelRatio);cv.height=Math.round((hh+320)*pixelRatio);cv.style.width=(ww+320)+'px';cv.style.height=(hh+320)+'px';dirty=true}resize();addEventListener('resize',resize);cy=-34*2*H/2;let drag=null;cv.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,cx,cy,m:false};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};cv.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.m=true;if(drag.m){cx=drag.cx+dx;cy=drag.cy+dy}};cv.onpointerup=e=>{if(!drag)return;let d=drag;drag=null;cv.style.cursor='grab';if(!d.m){let a=(e.clientX-ww/2-cx)/scale,b=(e.clientY-hh/2-cy)/scale;clickTile(Math.round(a/W+b/H),Math.round(b/H-a/W))}};cv.onpointercancel=()=>drag=null;function zoomBy(f){let old=scale;scale=Math.max(minWorldZoom(),Math.min(2.2,scale*f));cx*=scale/old;cy*=scale/old}cv.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.1:1/1.1)};
 const facilities={coop:{name:'Курятник',lv:3,cost:120,wood:12,stone:4,input:'wheat',out:'egg',time:60},mill:{name:'Мельница',lv:5,cost:220,wood:20,stone:12,input:'wheat',out:'flour',time:90},saw:{name:'Лесопилка',lv:5,cost:250,wood:20,stone:10,input:'wood',out:'board',time:100},barn:{name:'Коровник',lv:8,cost:400,wood:30,stone:20,input:'corn',out:'milk',time:120},brick:{name:'Кирпичный завод',lv:10,cost:500,wood:20,stone:40,input:'stone',out:'brick',time:150},bakery:{name:'Пекарня',lv:12,cost:650,wood:35,stone:25,input:'flour',out:'bread',time:180}};
 const goods={egg:['Яйца',35],flour:['Мука',42],board:['Доски',50],milk:['Молоко',70],brick:['Кирпич',80],bread:['Хлеб',100]};
@@ -421,6 +432,122 @@ function harvestReady(){
   s.harvest+=count;s.xp+=count*5;save();sound(660);
   hint('Собрано растений: '+count);
 }
+// Orthographic renders from the uploaded Quaternius farm and nature OBJ packs.
+const yardRects = {"Barn": [2, 2, 353, 303], "BigBarn": [374, 2, 317, 299], "Birch_2": [746, 2, 162, 269], "ChickenCoop": [1118, 2, 282, 279], "Cow": [1490, 2, 253, 271], "Fence": [2, 374, 356, 203], "Horse": [374, 374, 201, 236], "OpenBarn": [746, 374, 354, 293], "Pig": [1118, 374, 282, 265], "Pine_3": [1490, 374, 180, 252], "Sheep": [2, 746, 230, 259], "Silo": [374, 746, 122, 308], "SmallBarn": [746, 746, 354, 301], "Tree_2": [1118, 746, 225, 235], "Tree_6": [1490, 746, 187, 247], "WaterTower": [2, 1118, 129, 320], "Well": [374, 1118, 198, 307], "Windmill": [746, 1118, 174, 308]};
+const yardAtlas = new Image();
+yardAtlas.onload = () => { dirty = true; };
+yardAtlas.src = 'assets/estate/yard.webp';
+
+function yardSprite(name, x, y, width, flip = false) {
+  if (!yardAtlas.complete || !yardAtlas.naturalWidth) return false;
+  const [u,v,w,h] = yardRects[name], height = width*h/w;
+  ctx.save();
+  ctx.translate(x,y);
+  if (flip) ctx.scale(-1,1);
+  ctx.drawImage(yardAtlas,u,v,w,h,-width/2,-height,width,height);
+  ctx.restore();
+  return true;
+}
+const oldTree = tree, oldHouse = houseArt, oldWell = wellArt, oldFacility = facilityArt, oldFence = fence;
+const grove = ['Tree_2','Pine_3','Birch_2','Tree_6','Pine_3'];
+tree = function(x,y) {
+  const r = rand(x/W, y/H), model = grove[Math.floor(r*grove.length)];
+  if (yardAtlas.naturalWidth) ellipse(x+6,y,18+r*9,8,'#32463842');
+  if (!yardSprite(model,x,y+3,(model==='Pine_3'?70:79)*(0.8+r*0.34),r>.5)) oldTree(x,y);
+};
+houseArt = function(x,y,rail) {
+  const name = rail?'OpenBarn':s.house>=2?'BigBarn':s.house?'Barn':'SmallBarn';
+  ellipse(x+11,y+3,rail?69:63,21,'#453a2c39');
+  if (!yardSprite(name,x,y+17,rail?160:153)) return oldHouse(x,y,rail);
+  if (rail) {
+    farmSprite('sacksCrate_E',x+55,y+9,48);
+    farmSprite('hayBalesStacked_E',x-57,y+7,49);
+  } else {
+    farmSprite('ladderStand_E',x-54,y+10,43);
+    farmSprite('sack_E',x+49,y+12,36);
+  }
+};
+wellArt = function(x,y) {
+  if (!yardSprite('Well',x,y+8,60)) oldWell(x,y);
+};
+fence = function(x,y,dx,dy) {
+  if (!yardSprite('Fence',x+dx/2,y+Math.max(0,dy)+2,Math.abs(dx)+3,dx*dy<0)) oldFence(x,y,dx,dy);
+};
+const workshops={coop:'ChickenCoop',mill:'Windmill',saw:'OpenBarn',barn:'BigBarn'};
+facilityArt = function(x,y,b) {
+  if (!workshops[b.type] || !yardSprite(workshops[b.type],x,y+10,b.type==='mill'?55:96)) return oldFacility(x,y,b);
+  if (b.end) {
+    const ready=Date.now()>=b.end;
+    ellipse(x+26,y-52,10,10,ready?'#386843':'#765334');
+    ctx.save();ctx.fillStyle='#fff4d9';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+    ctx.fillText(ready?'✓':'…',x+26,y-47);ctx.restore();
+  }
+};
+const yardSites = new Map([
+  ['26,29',['OpenBarn',116,inventory]], ['25,30',['Silo',42,inventory]],
+  ['34,26',['Windmill',53,orders]], ['35,27',['ChickenCoop',69,buildMenu]],
+  ['38,34',['Cow',50]], ['37,35',['Sheep',32]], ['38,36',['Sheep',29]],
+  ['26,34',['Horse',48]], ['25,35',['Pig',33]], ['36,19',['WaterTower',48,station]]
+]);
+function yardSite(x,y) {
+  const k=key(x,y);
+  return !s.plots[k] && !buildings()[k] && yardSites.get(k);
+}
+function yardDetail(site,a,b,x,y) {
+  const [name,width]=site;
+  const animal=['Cow','Horse','Pig','Sheep'].includes(name);
+  ellipse(a+4,b+1,width*(animal?.37:.43),width*.12,'#41422a38');
+  const stroll=animal&&quality!=='low'?Math.sin(Date.now()/4100+x)*2:0;
+  yardSprite(name,a+stroll,b+6,width,animal&&y%2===0);
+  if (name==='OpenBarn') farmSprite('hayBalesStacked_E',a-34,b+11,54);
+}
+const yardClick=clickTile;
+clickTile=function(x,y) {
+  const site=yardSite(x,y);
+  if (!locked && mode==='use' && site) {
+    if(site[2])return site[2]();
+    return show('Скотный двор','<p>Здесь пасутся животные усадьбы. Чтобы получать яйца и молоко, построй курятник или коровник и запасись кормом.</p><button onclick="buildMenu()">Постройки</button>');
+  }
+  return yardClick(x,y);
+};
+function courtyardTile(a,b,x,y) {
+  const paddock=x>=36&&x<=40&&y>=33&&y<=36;
+  const service=(x>=25&&x<=28&&y===29)||(x>=34&&x<=35&&y>=26&&y<=28);
+  if(!paddock&&!service)return;
+  poly([[a-32,b],[a,b-16],[a+32,b],[a,b+16]],service?'#c5ad78':'#a9b569');
+  const r=tileNoiseGrid[y*N+x];
+  for(let i=0;i<4;i++)ellipse(a-13+i*8,b+(i%2)*4-r*6,2+r,1,service?'#ad9467':'#8f9e58');
+}
+function paddockRail(x,y,a,b) {
+  if(x<36||x>40||y<33||y>36||s.plots[key(x,y)]||buildings()[key(x,y)])return;
+  if(y===33&&x!==37)fence(a,b-16,32,16);
+  if(x===36)fence(a-32,b,32,-16);
+  if(x===40)fence(a+32,b,-32,16);
+  if(y===36)fence(a-32,b,32,16);
+}
+function sowCourtyard() {
+  if(locked)return;
+  let n=0;
+  for (const plot of Object.values(s.plots)) {
+    if(!s.seeds.wheat)break;
+    if(plot.crop)continue;
+    plot.crop='wheat';plot.end=Date.now()+crops.wheat[3]*1000;
+    s.seeds.wheat--;n++;
+  }
+  if(n)save();
+  hint(n?'Засеяно грядок: '+n:!s.seeds.wheat?'Пшеница закончилась. Семена есть в лавке.':'Свободных грядок нет.');
+}
+function meadowDetail(a,b,x,y,r) {
+  if(s.plots[key(x,y)] || terrain(x,y) || y===21 || y===22)return;
+  // Meadow clusters follow the landscape and avoid the field and the paths.
+  if(r<.61 || (Math.sin(x*.71)+Math.cos(y*.55))<.4)return;
+  for(let i=0;i<4;i++){
+    const u=a+(i-1.5)*5, v=b+((i*7+x+y)%5)-2;
+    line(u,v,u-2,v-5,'#577545',1.4);
+    ellipse(u-2,v-5,1.9,1.1,r>.84?'#fff1c8':'#e7be68');
+  }
+}
+
 hud();centerHome();requestAnimationFrame(frame);$('account').onclick=()=>show('Аккаунт','<p>Подключение Firebase…</p>');
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
