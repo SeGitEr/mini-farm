@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0-dev.13</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wild Heritage 2.0-dev.14</title><style>*{box-sizing:border-box}body{margin:0;background:#557d39;color:#fff2d2;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,nav{position:fixed;display:flex;gap:7px;flex-wrap:wrap;left:12px;right:12px;pointer-events:none}header{top:10px}nav{bottom:12px;justify-content:center}button,.hud{pointer-events:auto;background:linear-gradient(#9c7446,#58391f);color:#fff2d2;border:2px solid #d4ad70;border-radius:9px;padding:9px;font:inherit;box-shadow:0 3px 6px #0004}button:disabled{opacity:.45}dialog{background:#f2d9a7;color:#4c321e;border:4px solid #92663b;border-radius:16px;width:min(440px,94vw);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0007}dialog button{margin:4px}input{padding:9px;width:100%;margin:5px 0}#hint{position:fixed;top:90px;left:12px;background:#293d25c9;padding:8px;border-radius:8px;pointer-events:none}header{align-items:center}nav{background:#422b1fbd;border:2px solid #ba915a;border-radius:15px;padding:7px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw;pointer-events:auto}button:hover{filter:brightness(1.13)}dialog h2{font-family:Georgia,serif;border-bottom:2px solid #b38a52;padding-bottom:10px}dialog p{line-height:1.45}#hint{max-width:85vw;font-size:13px}@media(max-width:600px){button,.hud{font-size:12px;padding:7px}nav{gap:4px}#hint{top:105px}} body{overflow:hidden}#world{position:fixed;left:-160px;top:-160px;will-change:transform;transform-origin:0 0} header .hud{background:linear-gradient(#fff0c8,#d8b477);color:#50351e;border-color:#78512e;font-weight:700}nav{box-shadow:0 5px 18px #35251d88}dialog{box-shadow:0 12px 40px #30201488}
 #mapPanel{position:fixed;z-index:2;right:12px;bottom:calc(var(--nav-height,100px) + 24px);width:190px;max-width:calc(100vw - 24px);padding:10px;background:#423322f2;color:#fff0ce;border:2px solid #c6a16b;border-radius:12px;box-shadow:0 5px 18px #2e211b88}
 #mapPanel[hidden]{display:none} .mapHeading,.mapActions,.mapLegend{display:flex;align-items:center;justify-content:space-between;gap:5px}
 #mapPanel button{padding:5px 9px;font-size:12px}#miniMap{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid #d2ad76;border-radius:5px;margin:7px 0;cursor:crosshair;touch-action:manipulation}
@@ -322,17 +322,42 @@ mapCanvas.addEventListener('click',e=>{
   const y=Math.max(0,Math.min(N-1,Math.floor((e.clientY-rect.top)/rect.height*N)));
   focusTile(x,y);
 });
-function drawMap(){
-  mapCtx.drawImage(mapBase,0,0);
+const mapLayer=document.createElement('canvas');
+mapLayer.width=mapLayer.height=mapSize;
+const mapLayerCtx=mapLayer.getContext('2d');
+let mapLayerState=null,mapLayerDirty=true,mapNextReady=Infinity;
+function rebuildMapLayer(now){
+  mapLayerCtx.drawImage(mapBase,0,0);
   for(const z of zones){
-    const open=openZone(z);mapCtx.fillStyle=open?'#c4dc7666':'#322d2644';
-    mapCtx.fillRect(z.x*mapUnit,z.y*mapUnit,z.w*mapUnit,z.h*mapUnit);
-    mapCtx.strokeStyle=open?'#f6da93':'#c5aa74';mapCtx.lineWidth=open?1.6:.7;
-    mapCtx.strokeRect(z.x*mapUnit+.5,z.y*mapUnit+.5,z.w*mapUnit-1,z.h*mapUnit-1);
+    const open=openZone(z);mapLayerCtx.fillStyle=open?'#c4dc7666':'#322d2644';
+    mapLayerCtx.fillRect(z.x*mapUnit,z.y*mapUnit,z.w*mapUnit,z.h*mapUnit);
+    mapLayerCtx.strokeStyle=open?'#f6da93':'#c5aa74';mapLayerCtx.lineWidth=open?1.6:.7;
+    mapLayerCtx.strokeRect(z.x*mapUnit+.5,z.y*mapUnit+.5,z.w*mapUnit-1,z.h*mapUnit-1);
   }
   for(const [x,y,col] of [[30,30,'#ffe69c'],[35,18,'#e99b66']]){
-    mapCtx.beginPath();mapCtx.arc((x+.5)*mapUnit,(y+.5)*mapUnit,4,0,Math.PI*2);mapCtx.fillStyle=col;mapCtx.fill();mapCtx.strokeStyle='#44301d';mapCtx.lineWidth=1;mapCtx.stroke();
+    mapLayerCtx.beginPath();mapLayerCtx.arc((x+.5)*mapUnit,(y+.5)*mapUnit,4,0,Math.PI*2);mapLayerCtx.fillStyle=col;mapLayerCtx.fill();mapLayerCtx.strokeStyle='#44301d';mapLayerCtx.lineWidth=1;mapLayerCtx.stroke();
   }
+  for(const [k,p] of Object.entries(s.plots||{})){
+    const [x,y]=k.split(',').map(Number);
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=N||y>=N)continue;
+    mapLayerCtx.fillStyle=p.crop?(now>=p.end?'#ffdf72':'#a9d67c'):'#a57b50';
+    mapLayerCtx.fillRect(x*mapUnit,y*mapUnit,mapUnit,mapUnit);
+  }
+  for(const [k,b] of Object.entries(s.buildings||{})){
+    const [x,y]=k.split(',').map(Number);
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=N||y>=N)continue;
+    mapLayerCtx.fillStyle=b.end&&now>=b.end?'#ffdf72':'#f2eee0';
+    mapLayerCtx.fillRect(x*mapUnit,y*mapUnit,mapUnit,mapUnit);
+  }
+  mapNextReady=Infinity;
+  for(const p of Object.values(s.plots||{}))if(p.crop&&p.end>now)mapNextReady=Math.min(mapNextReady,p.end);
+  for(const b of Object.values(s.buildings||{}))if(b.end>now)mapNextReady=Math.min(mapNextReady,b.end);
+  mapLayerState=s;mapLayerDirty=false;
+}
+function drawMap(){
+  const now=Date.now();
+  if(mapLayerDirty||mapLayerState!==s||now>=mapNextReady)rebuildMapLayer(now);
+  mapCtx.drawImage(mapLayer,0,0);
   mapCtx.beginPath();
   for(const [i,[sx,sy]] of [[0,0],[ww,0],[ww,hh],[0,hh]].entries()){
     const a=(sx-ww/2-cx)/scale,b=(sy-hh/2-cy)/scale;
@@ -341,7 +366,7 @@ function drawMap(){
   }
   mapCtx.closePath();mapCtx.fillStyle='#fff8d319';mapCtx.fill();mapCtx.strokeStyle='#fff3cb';mapCtx.lineWidth=1.7;mapCtx.stroke();
 }
-const saveMap=save;save=function(){mapDirty=true;saveMap()};
+const saveMap=save;save=function(){mapDirty=true;mapLayerDirty=true;saveMap()};
 const baseFrame=frame;let lastMode=null;
 frame=function(t){
   baseFrame(t);
@@ -349,34 +374,8 @@ frame=function(t){
   if(lastMode!==mode){lastMode=mode;$('plotMode').setAttribute('aria-pressed',String(mode==='plot'));$('workMode').setAttribute('aria-pressed',String(mode==='use'))}
   if(!mapPanel.hidden){
     const camera=[cx,cy,scale,ww,hh].join(',');
-    if(mapDirty||mapCamera!==camera||mapState!==s){drawMap();mapCamera=camera;mapState=s;mapDirty=false}
+    if(mapDirty||mapCamera!==camera||mapState!==s||Date.now()>=mapNextReady){drawMap();mapCamera=camera;mapState=s;mapDirty=false}
   }
-};
-/* Map activity layer: existing farm state, no save schema changes. */
-const drawOwnershipMap=drawMap;
-drawMap=function(){
-  drawOwnershipMap();
-  for(const [k,p] of Object.entries(s.plots||{})){
-    const [x,y]=k.split(',').map(Number);
-    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=N||y>=N)continue;
-    mapCtx.fillStyle=p.crop?(Date.now()>=p.end?'#ffdf72':'#a9d67c'):'#a57b50';
-    mapCtx.fillRect(x*mapUnit,y*mapUnit,mapUnit,mapUnit);
-  }
-  for(const [k,b] of Object.entries(s.buildings||{})){
-    const [x,y]=k.split(',').map(Number);
-    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=N||y>=N)continue;
-    mapCtx.fillStyle=b.end&&Date.now()>=b.end?'#ffdf72':'#f2eee0';
-    mapCtx.fillRect(x*mapUnit,y*mapUnit,mapUnit,mapUnit);
-  }
-};
-let mapActivitySecond=-1;
-const activityFrame=frame;
-frame=function(t){
-  if(!mapPanel.hidden&&!document.hidden){
-    const second=Math.floor(Date.now()/1000);
-    if(second!==mapActivitySecond){mapActivitySecond=second;mapDirty=true}
-  }
-  activityFrame(t);
 };
 const resizeHud=()=>document.documentElement.style.setProperty('--nav-height',document.querySelector('nav').offsetHeight+'px');
 if(typeof ResizeObserver==='function')new ResizeObserver(resizeHud).observe(document.querySelector('nav'));
