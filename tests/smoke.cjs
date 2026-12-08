@@ -120,5 +120,30 @@ run("locked=true;bulkSow('wheat');collectAllProducts()");
 assert.equal(run("s.produced"), 1);
 run("locked=false;productionBoard()");
 assert.match(element('dlg').innerHTML, /Мастерские усадьбы/);
+// The four uploaded CC0 atlases are present and each packed rectangle is within bounds.
+const atlasMeta=run('frontierRects'), atlasSizes=run('frontierSizes');
+assert.equal(Object.keys(atlasMeta).length,65);
+for(const [name,[group,x,y,w,h,ax,ay,pxm]] of Object.entries(atlasMeta)){
+  assert.ok(fs.existsSync(path.join(root,'assets/estate/frontier-'+group+'.webp')),group);
+  assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=atlasSizes[group][0]&&y+h<=atlasSizes[group][1]&&pxm>0,name);
+}
+assert.match(fs.readFileSync(path.join(root,'assets/estate/frontier-licenses.txt'),'utf8'), /CC0/);
+assert.match(run("modelPicture('Station_Building')"), /frontier-rail.webp/);
+assert.match(run("itemPicture('carrot')"), /frontier-food.webp/);
+assert.match(run("modelPicture(modelForFacility.saw)"), /frontier-town.webp/);
+assert.equal(run("Boolean(yardSite(49,62))"), false);
+run("s.zones.town=true;showTown()");
+assert.equal(run("yardSite(49,62)[0]"),'Inn');
+assert.equal(run("terrain(50,64)"),'road');
+run("s.plots['50,64']={};");
+assert.notEqual(run("terrain(50,64)"),'road');
+run("delete s.plots['50,64']");
+run("s.plots['49,62']={};");
+assert.equal(run("Boolean(yardSite(49,62))"), false);
+run("delete s.plots['49,62'];s.rail=1;focusTile(35,21);draw()");
+assert.ok(run("spriteHits.some(h=>h.pack==='rail')"));
+run("s.rail=0;focusTile(30,30);draw()");
+assert.ok(run("trainFrame204.size>0"));
+assert.ok(run("spriteHits.some(h=>h.pack==='town')"));
 console.log('PASS: desktop seed tool, bulk sow/harvest, production dashboard, eligibility and persistence');
 console.log('PASS: game startup, drawing calls, CC0 assets, minimap, crop cycle, legacy objects, production, local saves and quality settings');

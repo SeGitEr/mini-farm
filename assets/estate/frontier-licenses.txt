@@ -1,0 +1,93 @@
+Wild Heritage 2.0.4 — Frontier sprite atlases
+
+The WebP atlases are original orthographic renders of the uploaded CC0 packs.
+No Old West or proprietary assets are used.
+
+Sources and original licenses follow.
+
+
+=== Quaternius — Ultimate Animated Character Pack ===
+https://quaternius.com/packs/ultimatedanimatedcharacter
+
+------------------------------------------------------
+LowPoly Models by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+
+=== Quaternius — Medieval Village Pack ===
+https://quaternius.com/packs/medievalvillage.html
+
+------------------------------------------------------
+LowPoly Models by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+
+=== Kenney — Food Kit 2.0 ===
+https://kenney.nl/assets/food-kit
+
+	
+
+	Food Kit (2.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 26-06-2024 01:23
+	
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You can use this content for personal, educational, and commercial purposes.
+
+	Support by crediting 'Kenney' or 'www.kenney.nl' (this is not a requirement)
+
+			------------------------------
+
+	• Website : www.kenney.nl
+	• Donate  : www.kenney.nl/donate
+
+	• Patreon : patreon.com/kenney
+	
+	Follow on social media for updates:
+
+	• Twitter:   twitter.com/KenneyNL
+	• Instagram: instagram.com/kenney_nl
+	• Mastodon:  mastodon.gamedev.place/@kenney
+
+=== Code-Built Props — Low-Poly Railway Halt & Steam Train Kit ===
+https://leftitrunning.itch.io/railway-halt-steam-train-kit
+
+Low-Poly Railway Halt & Steam Train Kit, by Code-Built Props
+
+License: CC0 1.0 Universal (Creative Commons Zero), public domain dedication.
+
+To the extent possible under law, Code-Built Props has waived all copyright and related or neighboring
+rights to the Low-Poly Railway Halt & Steam Train Kit (the models, the palette texture, the .blend file and the preview
+images in this package).
+
+You can copy, modify, distribute and use the work, even for commercial purposes, all without asking
+permission and without giving credit.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Summary:         https://creativecommons.org/publicdomain/zero/1.0/
+
+Note: the models were made by an AI (Claude, by Anthropic) writing Blender code. They contain no
+third-party models, textures, fonts or images.
