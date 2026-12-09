@@ -40,7 +40,7 @@ let frameCallback, canvasCounter = 0;
 const context = vm.createContext({
   document: { getElementById: element, createElement: () => element('generated-' + (++canvasCounter)),
     querySelector: element, documentElement: element('root'), hidden: false, addEventListener: noop },
-  innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1,
+  innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, URLSearchParams,
   addEventListener: noop, requestAnimationFrame: callback => { frameCallback = callback; },
   localStorage: { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) },
   Image: class { constructor() { this.complete = true; this.naturalWidth = this.naturalHeight = 64; } },
@@ -211,3 +211,17 @@ assert.equal(run("s.shipments"),1);
 run("railDispatch209(railTest209.id)");assert.equal(run("s.shipments"),1);
 assert.ok(run("Object.keys(railTest209.cargo).every(k=>amount(k)===0)"));
 console.log('PASS: multi-input production, immutable output, duplicate protection, daily rail cargo and rewards');
+const normalSaved210=data.get('wildHeritage1');
+const sandboxContext210=vm.createContext({...context,location:{search:'?sandbox=1'},window:null});
+sandboxContext210.window=sandboxContext210;
+vm.runInContext(source,sandboxContext210);
+const sb210=code=>vm.runInContext(code,sandboxContext210);
+assert.ok(sb210('sandbox210&&level()>=100&&s.coins>=1000000&&s.rail===1&&s.house===3'));
+assert.ok(sb210('Object.keys(goods).every(k=>s.stock[k]>=1000000)'));
+assert.ok(sb210('zones.every(z=>s.zones[z.id])'));
+sb210('s.coins=1;s.stock.fish=1;save()');
+assert.equal(sb210('s.coins'),1000000);
+assert.equal(sb210('s.stock.fish'),1000000);
+assert.equal(data.get('wildHeritage1'),normalSaved210);
+assert.ok(data.get('wildHeritageSandbox210'));
+console.log('PASS: sandbox resources refill, all zones unlocked, separate storage, normal progress untouched');
