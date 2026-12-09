@@ -197,3 +197,17 @@ run("s.dailyLogin={day:dailyDay208()-2,streak:4};grantDaily208()");assert.equal(
 run("dailyCalendar208()");assert.match(element('dlg').innerHTML,/День 7/);
 assert.equal(JSON.parse(data.get('wildHeritage1')).dailyLogin.streak,1);
 console.log('PASS: daily reward, same-day duplicate protection, consecutive streak, missed-day reset, seven-day cycle, local persistence');
+run("s=fresh();hud();s.buildings={'32,32':{type:'brick',rank:2,end:0},'33,32':{type:'bakery',end:0}};s.stock.ore=2;s.wood=1;produce('32,32','metal')");
+assert.equal(run("s.stock.ore"),0);
+assert.equal(run("s.wood"),0);
+assert.equal(run("buildings()['32,32'].job.out"),'ingot');
+run("produce('32,32','base');buildings()['32,32'].end=Date.now()-1;collectAllProducts()");
+assert.equal(run("s.stock.ingot"),3);
+assert.equal(run("s.stock.brick||0"),0);
+run("collectAllProducts()");assert.equal(run("s.stock.ingot"),3);
+run("s.rail=1;let railTest209=railOffers209()[0];for(const [k,n] of Object.entries(railTest209.cargo))s.stock[k]=n;let coins209=s.coins;railDispatch209(railTest209.id)");
+assert.equal(run("s.coins-coins209"),run("railTest209.reward"));
+assert.equal(run("s.shipments"),1);
+run("railDispatch209(railTest209.id)");assert.equal(run("s.shipments"),1);
+assert.ok(run("Object.keys(railTest209.cargo).every(k=>amount(k)===0)"));
+console.log('PASS: multi-input production, immutable output, duplicate protection, daily rail cargo and rewards');
